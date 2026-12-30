@@ -52,4 +52,10 @@ Visual review of all 12 train/validation candidates found six strong matches wit
 | ISIC_0023628 | ISIC_0009896 |
 | ISIC_0023936 | ISIC_0011082 |
 
-Retain the full official validation set for reporting. Before tuning, predefine a secondary sensitivity analysis on the 94 validation images outside the six strong matches. Report both scores and the exclusion rule. Neither the secondary subset nor the test set has been demonstrated to be free of overlap. No files or split assignments were changed.
+Retain the full official validation set for reporting. Use the 94 validation images outside the six strong matches for selection. Report both scores and the exclusion rule. Neither the secondary subset nor the test set has been demonstrated to be free of overlap. No files or split assignments were changed.
+
+## Selection protocol fixed before model runs
+
+Use the 94-image subset for hyperparameter selection, early stopping and automatic mask selection rules. Always report scores on both the 94 and the official 100 with the same frozen settings. The full validation score includes the selection subset and is not independent. The six flagged IDs match the zero-distance train/validation pairs reviewed above. The script writes membership to artifacts/exp-000/validation_groups.json. Preserve all training files. If membership changes, repeat the review before tuning.
+
+Keep the official test evaluation until all choices are frozen. Report the complete test set and a separate sensitivity result excluding test IDs with zero-distance perceptual matches to train or validation. Fix this filter before scoring, record the remaining count, and never tune against either result. This filter is provisional and cannot establish subject independence.

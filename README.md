@@ -51,3 +51,11 @@ Preserve official splits. Never use test masks for tuning, prompt generation or 
 
 - https://challenge.isic-archive.com/data/
 - https://github.com/facebookresearch/segment-anything
+
+## Phase 04 | EXP-000
+
+Run `.\.venv\Scripts\python.exe scripts/sam_sanity.py` to generate validation groups and prepare 12 training examples from the local Phase 03 reports. Each coverage bin contributes four images spanning the aspect ratio range. Boxes are inclusive XYXY in original coordinates. Run sections 10–12 of the notebook for visual review.
+
+For first CPU inference run `.\.venv\Scripts\python.exe scripts/setup_sam.py` from the repository root. This installs torch 2.8.0 and torchvision 0.23.0 CPU builds plus Meta SAM revision 6fdee8f in the project environment, downloads official ViT-B weights into artifacts/models, verifies the SHA-256 against the [published mirror fingerprint](https://huggingface.co/ybelkada/segment-anything/blob/main/checkpoints/sam_vit_b_01ec64.pth) and executes the experiment. Network access is required. These versions await local model verification. Repeat offline using `.\.venv\Scripts\python.exe scripts/sam_sanity.py --infer`.
+
+Predictions and results.json belong in artifacts/exp-000. Oracle-box Dice and IoU diagnose alignment only. Timing covers image encoding and prediction, including first-call overhead. Keep generated images and notebook outputs out of commits.
